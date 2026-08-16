@@ -1,6 +1,7 @@
 .{
     .name = .rlimgui_zig,
     .version = "0.0.0",
+    .fingerprint = 0x910111f7487eb00b,
     .dependencies = .{
         .raylib_zig = .{
             .path = "../raylib-zig",
@@ -9,8 +10,8 @@
             .path = "../zgui",
         },
         .rlimgui = .{
-            .url = "https://github.com/raylib-extras/rlImGui/archive/refs/heads/main.tar.gz",
-            .hash = "N-V-__8AAKW_iQAqIz0VKzpwDjcutAHrY1MFFrQFYuTrihyz",
+            .url = "https://github.com/raylib-extras/rlImGui/archive/db8239140a68bf9a07f4499d2875d7cefa8fa7e6.tar.gz",
+            .hash = "N-V-__8AABa-iQBcHcWG-cUDUgFVO-GH2xf9CqMs9QCTCxWp",
         },
     },
     .minimum_zig_version = "0.15.2",
