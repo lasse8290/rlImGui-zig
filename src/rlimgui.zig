@@ -1,6 +1,4 @@
-const c = @cImport({
-    @cInclude("rlImGui.h");
-});
+const c = @import("c");
 
 pub fn setup(darkTheme: bool) void {
     c.rlImGuiSetup(darkTheme);

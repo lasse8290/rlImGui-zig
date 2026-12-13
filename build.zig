@@ -30,29 +30,36 @@ pub fn build(b: *std.Build) void {
         }),
     });
 
-    rlimgui_lib.addCSourceFile(.{
+    rlimgui_lib.root_module.addCSourceFile(.{
         .file = rlimgui_dep.path("rlImGui.cpp"),
         .flags = &.{ "-fno-exceptions", "-fno-rtti" },
     });
-    rlimgui_lib.addCSourceFile(.{
+    rlimgui_lib.root_module.addCSourceFile(.{
         .file = b.path("src/imgui_ctx_wrapper.cpp"),
         .flags = &.{ "-fno-exceptions", "-fno-rtti" },
     });
-    rlimgui_lib.addIncludePath(rlimgui_dep.path("."));
-    rlimgui_lib.addIncludePath(zgui_dep.path("libs/imgui"));
-    rlimgui_lib.addIncludePath(raylib_dep.path("lib"));
-    rlimgui_lib.linkLibrary(imgui_artifact);
-    rlimgui_lib.linkLibrary(raylib_artifact);
+    rlimgui_lib.root_module.addIncludePath(rlimgui_dep.path("."));
+    rlimgui_lib.root_module.addIncludePath(zgui_dep.path("libs/imgui"));
+    rlimgui_lib.root_module.addIncludePath(raylib_dep.path("lib"));
+    rlimgui_lib.root_module.linkLibrary(imgui_artifact);
+    rlimgui_lib.root_module.linkLibrary(raylib_artifact);
     b.installArtifact(rlimgui_lib);
 
-    const rlimgui_module = b.addModule("rlimgui", .{
-        .root_source_file = b.path("src/rlimgui.zig"),
+    const rlimgui_c = b.addTranslateC(.{
+        .root_source_file = rlimgui_dep.path("rlImGui.h"),
         .target = target,
         .optimize = optimize,
     });
-    rlimgui_module.addIncludePath(rlimgui_dep.path("."));
-    rlimgui_module.addIncludePath(zgui_dep.path("libs/imgui"));
-    rlimgui_module.addIncludePath(raylib_dep.path("lib"));
+    rlimgui_c.addIncludePath(raylib_dep.path("lib"));
+
+    _ = b.addModule("rlimgui", .{
+        .root_source_file = b.path("src/rlimgui.zig"),
+        .target = target,
+        .optimize = optimize,
+        .imports = &.{
+            .{ .name = "c", .module = rlimgui_c.createModule() },
+        },
+    });
 
     _ = b.addModule("imgui_context", .{
         .root_source_file = b.path("src/imgui_context.zig"),

@@ -14,7 +14,7 @@
             .hash = "N-V-__8AABa-iQBcHcWG-cUDUgFVO-GH2xf9CqMs9QCTCxWp",
         },
     },
-    .minimum_zig_version = "0.15.2",
+    .minimum_zig_version = "0.17.0",
     .paths = .{
         "build.zig",
         "build.zig.zon",
